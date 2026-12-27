@@ -37,18 +37,15 @@ nav a:hover{opacity:1}
 .ring-text{position:absolute;left:62%;top:50%;width:min(64vh,60vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
 .ring-text svg{width:100%;height:100%;animation:spin 60s linear infinite}
 .ring-text text{fill:#fff;font:300 15px "Cormorant Garamond",serif;letter-spacing:.32em}
-.hint{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);font-size:12px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:8px}
-.hint i{width:1px;height:42px;background:linear-gradient(var(--soft),transparent);animation:drip 2.4s ease-in-out infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* project */
 .proj{height:280vh}
 .card{position:absolute;left:0;right:0;top:50%;translate:0 -50%;height:min(82vh,56.25vw);border-radius:0;overflow:hidden;background:#ddd;will-change:transform,opacity;opacity:0}
 .info{position:absolute;left:clamp(16px,3vw,44px);bottom:clamp(16px,4vh,44px);width:min(480px,calc(100% - 32px));
  color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.28)}
-.info p,.info .meta,.info .num{color:#fff}.info ellipse{stroke:#fff}
-.info.lt,.info.lt p,.info.lt .meta,.info.lt .num{color:var(--ink);text-shadow:none}.info.lt ellipse{stroke:var(--ink)}
+.info p,.info .num{color:#fff}.info ellipse{stroke:#fff}
+.info.lt,.info.lt p,.info.lt .num{color:var(--ink);text-shadow:none}.info.lt ellipse{stroke:var(--ink)}
 .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
  background:conic-gradient(from var(--a,0deg),#ffd6f2,#c9f2ff,#e6ffd8,#fff1c9,#ffd6f2);opacity:.75;
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
@@ -57,7 +54,6 @@ nav a:hover{opacity:1}
 .num ellipse{fill:none;stroke:var(--ink);stroke-width:.7}
 .card h2{font-size:clamp(36px,4.2vw,58px);margin:6px 0 4px}
 .card p{margin:0;font-size:15px}
-.meta{font-size:12px;opacity:.8;margin-top:10px}
 .more{display:inline-flex;gap:10px;align-items:center;margin-top:16px;font-size:13px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:7px 16px;position:relative;z-index:2}.more:hover{background:rgba(255,255,255,.15)}
 .hit{position:absolute;inset:0;z-index:1}.info{z-index:2}
 .ph{position:absolute;inset:0}.ph::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.32));pointer-events:none}
@@ -87,16 +83,24 @@ nav a:hover{opacity:1}
 @media (hover:hover) and (pointer:fine){body,a{cursor:none}}
 @media (hover:none){.cur{display:none}}
 
-@media(min-width:721px) and (max-width:1200px){.hint{left:72%}}
 @media(max-width:720px){
  .stick{align-items:flex-end;padding:0 5vw 6vh}
  .ring-text{left:50%;top:38%;width:80vw}
  .rings{display:none}
- .hero-txt{bottom:16vh;right:6vw}
+ .hero-txt{bottom:9vh;right:6vw}
  #outro .stick{align-items:flex-end}
 }
+/* phones held upright: the film stays clear and its text stands underneath */
+@media(max-width:720px) and (orientation:portrait){
+ .card{height:auto;overflow:visible;background:none}
+ .card::before{bottom:auto;height:calc(56.25vw + 2px)}
+ .ph{position:relative;inset:auto;height:56.25vw;overflow:hidden;background:#ddd}.ph::after{display:none}
+ .info,.info.lt{position:relative;left:auto;bottom:auto;width:auto;padding:18px 5vw 0;color:var(--ink);text-shadow:none}
+ .info p,.info .num{color:var(--ink)}.info ellipse{stroke:var(--ink)}
+ .more{color:var(--ink);border-color:rgba(43,42,40,.45);padding:10px 18px}
+}
 @media(max-width:720px) and (max-height:700px){.hero-txt p.st{font-size:13px;line-height:1.5}}
-@media (prefers-reduced-motion:reduce){.ring-text svg,.hint i{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.ring-text svg{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -118,7 +122,6 @@ nav a:hover{opacity:1}
    <p class="st">As more of life moves into digital systems built for efficiency and engagement, I keep noticing what they leave out: grief that has no name, uncertainty, hazy memory, <span style="white-space:nowrap">vulnerability—what</span> makes us most human.</p>
    <p class="st">I use technology as a creative medium to give these intangible experiences perceptible forms and enable people to engage with them through embodied interaction.</p>
   </div>
-  <div class="hint">scroll, let it take shape<i></i></div>
  </div>
 </section>
 </main>
@@ -127,10 +130,10 @@ nav a:hover{opacity:1}
 <script>
 {
 const P=[
- {href:'elora.html',dark:1,video:'video/elora.mp4',id:'p1',n:'01',t:'Elora',d:'A tangible ritual and a digital space for continuing the bond with a lost pet.',m:'Tangible Interaction | Computational Mapping | Service Design',img:'video/elora.jpg'},
- {href:'passage.html',dark:1,video:'video/passage.mp4',id:'p2',n:'02',t:'Passage',d:'An interactive experience of moving through unresolved thoughts.',m:'Emotion Externalization | Embodied Interaction | Data Mapping',img:'video/passage.jpg'},
- {href:'eye.html',dark:1,video:'video/eye.mp4',id:'p3',n:'03',t:'Eye, 唉',d:'An interactive sculpture on bodily ambiguity.',m:'Physical Computing | Material Expressivity | Embodied Interaction',img:'video/eye.jpg'},
- {href:'stillwarm.html',dark:1,video:'video/stillwarm.mp4',id:'p4',n:'04',t:'Still Warm',d:'What remains when we try to hold on to someone who exists in memory?',m:'TouchDesigner | Particle System | Gesture-Based Interaction',img:'video/stillwarm.jpg'}
+ {href:'elora.html',dark:1,video:'video/elora.mp4',id:'p1',n:'01',t:'Elora',d:'A tangible ritual and a digital space for continuing the bond with a lost pet.',img:'video/elora.jpg'},
+ {href:'passage.html',dark:1,video:'video/passage.mp4',id:'p2',n:'02',t:'Passage',d:'An interactive experience of moving through unresolved thoughts.',img:'video/passage.jpg'},
+ {href:'eye.html',dark:1,video:'video/eye.mp4',id:'p3',n:'03',t:'Eye, 唉',d:'An interactive sculpture on bodily ambiguity.',img:'video/eye.jpg'},
+ {href:'stillwarm.html',dark:1,video:'video/stillwarm.mp4',id:'p4',n:'04',t:'Still Warm',d:'What remains when we try to hold on to someone who exists in memory?',img:'video/stillwarm.jpg'}
 ];
 const ring=i=>`<svg viewBox="0 0 46 26">${[0,1,2,3].map(k=>`<ellipse cx="23" cy="${6+k*4.6}" rx="20" ry="5" style="opacity:${k<=i?.9:.18}"/>`).join('')}</svg>`;
 const main=document.querySelector('main');
@@ -139,7 +142,7 @@ main.insertAdjacentHTML('beforeend',P.map((p,i)=>`
  <div class="stick"><article class="card">
   <div class="ph">${p.video?`<video src="${p.video}" poster="${p.img}" autoplay muted loop playsinline preload="auto"></video>`:`<img src="${p.img}" alt="${p.t}">`}</div>
   <div class="info${p.dark?'':' lt'}"><div class="num">${ring(i)}<span>${p.n} / 04</span></div>
-  <h2>${p.t}</h2><p>${p.d}</p><div class="meta">${p.m}</div>${p.href?`<a class="more" href="${p.href}">View project<span>→</span></a>`:''}</div>${p.href?`<a class="hit" href="${p.href}" aria-label="Open ${p.t}"></a>`:''}
+  <h2>${p.t}</h2><p>${p.d}</p>${p.href?`<a class="more" href="${p.href}">View project<span>→</span></a>`:''}</div>${p.href?`<a class="hit" href="${p.href}" aria-label="Open ${p.t}"></a>`:''}
  </article></div>
 </section>`).join('')+`
 <section id="outro" data-scene="5">
@@ -256,7 +259,9 @@ const cards=secs.map(s=>s.querySelector('.card'));
 const rings=[...document.querySelectorAll('.rings ellipse')];
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
-let st={ms:0,sz:1,k:0,scene:0,h:PAL[0][0],c:PAL[0][1]};
+// on upright phones the cover text stands below the film, so the cloud rises behind the film while a cover shows
+const upright=matchMedia('(max-width:720px) and (orientation:portrait)');
+let st={up:0,ms:0,sz:1,k:0,scene:0,h:PAL[0][0],c:PAL[0][1]};
 const heroT=document.querySelector('#hero .stick'),kwEl=document.getElementById('kw');let kwL=[],kwO=0;
 /* ---------- floating words around the chaos ---------- */
 const WORDS=["Joy", "Grief", "Longing", "Tenderness", "Fear", "Hope", "Love", "Loneliness", "Wonder", "Anxiety", "Relief", "Regret", "Desire", "Nostalgia", "Affection", "Melancholy", "Awe", "Delight", "Comfort", "Envy", "Shame", "Gratitude", "Curiosity", "Excitement", "Serenity", "Frustration", "Belonging", "Disappointment", "Uncertainty", "Vulnerability", "Ambiguity", "Absence", "Presence", "Hesitation", "Attachment", "Disconnection", "Intimacy", "Impermanence", "Familiarity", "Estrangement", "Anticipation", "Insecurity", "Restlessness", "Emptiness", "Acceptance", "Disorientation", "Awareness", "Suspension", "Fragility", "Incompleteness", "Stillness", "Weightlessness", "Contradiction", "Yearning"];
@@ -332,10 +337,10 @@ function scroll(){
  if(kn>=0&&kwEl.dataset.w!==KW[kn]){kwEl.dataset.w=KW[kn];kwEl.innerHTML=[...KW[kn]].map(c=>`<span>${c}</span>`).join('');kwL=[...kwEl.children].map(()=>({dx:(Math.random()-.5)*260,dy:(Math.random()-.5)*160,ph:Math.random()*6.283,sp:.6+Math.random()*.8}))}
  kwO=ko;kwEl.style.opacity=Math.min(1,ko*1.4).toFixed(3);
  st.ms=ms;st.k=k;st.sz=sz;st.h=pal[0];st.c=pal[1];
- const card=cards[idx];
+ const card=cards[idx];st.up=0;
  if(card){
   const a=ss(.12,.26,f),o=ss(.66,.76,f);
-  card.style.opacity=(a*(1-o)).toFixed(3);
+  st.up=a*(1-o);card.style.opacity=st.up.toFixed(3);
   card.style.transform=`scale(${.92+.08*a-o*.05})`;
   const v=card.querySelector('video');if(v){if(a*(1-o)>.01)v.play().catch(()=>{});else v.pause()}
  }
@@ -347,7 +352,7 @@ addEventListener('scroll',scroll,{passive:true});scroll();
 
 /* ---------- render ---------- */
 const lerp1=(a,b,t)=>a+(b-a)*t;
-let HM=1,SZ=1,AL=.97,GW=0,K=0,t0=performance.now(),hc=[...PAL[0][0]],cc=[...PAL[0][1]];
+let UP=0,HM=1,SZ=1,AL=.97,GW=0,K=0,t0=performance.now(),hc=[...PAL[0][0]],cc=[...PAL[0][1]];
 function frame(now){
  const T=reduce?20:(now-t0)/1000;
  K+=(st.k-K)*.06;
@@ -357,7 +362,7 @@ function frame(now){
  const idle=now-lastMove;push+=(((idle<600)?1:0)-push)*.05;warm+=(((idle>700&&idle<20000&&mx>0)?1:0)-warm)*.012;
  if(ok){
   const w=cv.width,h=cv.height,sc=cv.width/innerWidth,mob=innerWidth<720;
-  const pj=st.scene>=1&&st.scene<=4;SZ+=(st.sz-SZ)*.06;const cxp=(mob?.5:(st.ms===0?.62:st.ms===5?.68-.18*GW:.5))*w,hero=heroTop&&st.ms===0?1:0;HM+=(hero-HM)*.06;const cyp=lerp1(.5*h,heroTop*.56*sc,mob?HM:0),S=lerp1(Math.min(w,h)*(mob?.78:.86),Math.min(w*.78,heroTop*.86*sc),mob?HM:0)*SZ;
+  const pj=st.scene>=1&&st.scene<=4;SZ+=(st.sz-SZ)*.06;const cxp=(mob?.5:(st.ms===0?.62:st.ms===5?.68-.18*GW:.5))*w,hero=heroTop&&st.ms===0?1:0;HM+=(hero-HM)*.06;UP+=((upright.matches?st.up:0)-UP)*.08;const cyp=lerp1(lerp1(.5*h,heroTop*.56*sc,mob?HM:0),.3*h,UP),S=lerp1(Math.min(w,h)*(mob?.78:.86),Math.min(w*.78,heroTop*.86*sc),mob?HM:0)*SZ;
   AL=.97-.17*GW;gl.uniform1f(U.AL,AL);gl.uniform1f(U.G,GW);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform2f(U.R,w,h);gl.uniform2f(U.M,sx*sc,sy*sc);gl.uniform2f(U.C,cxp,cyp);
   gl.uniform1f(U.T,T);gl.uniform1f(U.K,K);gl.uniform1f(U.S,S);gl.uniform1f(U.W,warm);gl.uniform1f(U.PU,push);
