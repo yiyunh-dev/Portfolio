@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elora · Yiyun Hu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#efece6;--ink:#2b2a28;--soft:#6d6a64;--acc:#4a57a8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+canvas#fx{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:300;margin:0;line-height:1.05}
+a{color:inherit}
+.tag{position:fixed;top:18px;left:22px;z-index:5;font-size:12px;color:var(--soft)}
+.tag a{text-decoration:none}
+nav{position:fixed;top:14px;right:22px;z-index:5;display:flex;gap:22px;font-size:13px}
+nav a{text-decoration:none;opacity:.75}nav a:hover{opacity:1}
+
+/* hero: full-width video, bars of aura above and below */
+.hero{height:100vh;display:flex;align-items:center}
+.hero .media{position:relative;width:100%;height:min(82vh,56.25vw);overflow:hidden}
+.hero video{width:100%;height:100%;object-fit:cover}
+
+.hero .cap{position:absolute;left:clamp(18px,4vw,60px);bottom:clamp(18px,5vh,54px);color:#fff;z-index:1;max-width:560px;text-shadow:0 1px 14px rgba(0,0,0,.3)}
+.hero h1{font-size:clamp(56px,8vw,120px)}
+.hero .cap p{margin:.3em 0 0;font-size:16px}
+.num{display:flex;align-items:center;gap:12px;font-size:12px;opacity:.9}
+.num svg{width:46px;height:26px}.num ellipse{fill:none;stroke:currentColor;stroke-width:.7}
+
+/* layout */
+.wrap{width:min(1180px,88vw);margin:0 auto}
+.wide{width:min(1180px,88vw);margin:0 auto}
+.fm{max-width:900px}.fs{max-width:740px}.fk{max-width:720px}
+.col{max-width:680px;margin-left:auto;margin-right:auto;text-align:center}
+.col .lbl{justify-content:center}
+.fm,.fk,.fs{margin-left:auto;margin-right:auto}
+figcaption{text-align:center}
+.intro{text-align:center;max-width:720px;margin:16vh auto 0}
+.intro h1{font-size:clamp(56px,8vw,120px);margin:0 0 .25em}
+.intro p{margin:0 auto;max-width:560px}
+.part{text-align:center;padding:22vh 0 2vh;position:relative}
+.part::before{content:"";display:block;width:1px;height:12vh;margin:0 auto 5vh;background:linear-gradient(transparent,rgba(43,42,40,.45))}
+.part .pn{font:300 clamp(20px,1.8vw,26px)/1.2 "Cormorant Garamond",serif;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-bottom:.8em}
+.part .pn span{color:var(--ink);margin-left:.9em}
+.part p{max-width:520px;margin:0 auto;font-size:17px;color:var(--soft)}
+.sec{margin-top:10vh}
+.ui .app{display:block;margin:0 auto}
+.ui .tall{max-height:72vh;width:auto;max-width:100%}
+section.blk{padding:13vh 0 0}
+.lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.lbl::before{content:"";width:34px;height:12px;border:1px solid currentColor;border-radius:50%}
+h2{font-size:clamp(40px,5vw,72px);margin-bottom:.3em}
+h3{font-size:clamp(28px,2.8vw,40px);margin:0 0 .45em}
+p{margin:0 0 1em}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.6}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:26px 0;border-top:1px solid rgba(43,42,40,.18);border-bottom:1px solid rgba(43,42,40,.18);margin:0;font-size:14px}
+.meta b{display:block;font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.sub{margin-top:11vh}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--soft);margin-top:12px}
+.shot img{width:100%;border-radius:6px;box-shadow:0 18px 50px -30px rgba(40,50,110,.45)}
+.mt{margin-top:5vh}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,22px)}
+.flex{display:flex;gap:clamp(12px,1.4vw,22px)}
+.flex>figure{flex:var(--r) 1 0}
+.flex img{width:100%;aspect-ratio:var(--r);object-fit:cover;border-radius:6px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,22px)}
+.tri img,.pair.ph img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.wcard{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 18px 50px -34px rgba(40,50,110,.4)}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:6vw;align-items:center}
+/* UI: image and copy side by side, alternating */
+.ui{display:grid;grid-template-columns:1.35fr 1fr;gap:5vw;align-items:center;margin-top:9vh}
+.ui:nth-of-type(even){grid-template-columns:1fr 1.35fr}
+.ui:nth-of-type(even) figure{order:2}
+.ui img{width:100%}
+.ui .k{font-size:12px;color:var(--acc);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;counter-reset:s}
+ol.steps li{counter-increment:s;font-size:14px;border-top:1px solid rgba(43,42,40,.25);padding-top:14px}
+ol.steps li::before{content:"0" counter(s);display:block;font:300 26px/1 "Cormorant Garamond",serif;margin-bottom:8px}
+/* next project */
+.next{height:190vh;margin-top:16vh}
+.next .stick{position:sticky;top:0;height:100vh;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12vh}
+.next a{text-decoration:none;text-align:center}
+.next small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.next h2{font-size:clamp(48px,7vw,104px);margin:.15em 0 0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media(max-width:820px){
+ .meta{grid-template-columns:1fr 1fr}
+ .pair,.split,.ui,.ui:nth-of-type(even),.tri{grid-template-columns:1fr}
+ .ui:nth-of-type(even) figure{order:0}
+ .flex{flex-direction:column}
+ ol.steps{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<div class="tag"><a href="index.html">← Yiyun Hu</a></div>
+<nav><a href="index.html#p1">Projects</a><a href="index.html#outro">Other work</a><a href="about.html">About</a></nav>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+
+<section class="hero film" id="top">
+ <div class="media">
+  <video src="video/elora-full.mp4" poster="video/elora-full.jpg" autoplay muted loop playsinline preload="auto"></video>
+ </div>
+</section>
+
+<div class="wrap">
+ <section class="blk" style="padding-top:8vh">
+  <div class="meta rv">
+   <div><b>Year</b>2026</div>
+   <div><b>Type</b>Individual project</div>
+   <div><b>Focus</b>Tangible Interaction | Computational Mapping | Service Design</div>
+  </div>
+ </section>
+
+ <section class="blk">
+  <div class="intro rv"><h1>Elora</h1><p>is a physical-digital system that explores how giving a relationship a tangible form might help owners acknowledge and process the loss of a pet.</p></div>
+  <header class="part rv"><h2 class="pn">Part I<span>Ritual</span></h2><p>A ritual that gives the bond with a pet a new form after loss.</p></header>
+  <div class="col rv sec"><h3>A Form Generated from the Relationship</h3>
+   <p>Inspired by the idea that departed lives become stars, Numa is a star-like form whose shape and colors are generated from the owner’s reflections on their relationship. After completing the questionnaire, the owner receives a card showing their Numa and a unique code for the awakening ritual.</p>
+  </div>
+  <figure class="fs rv mt"><div class="wcard"><img src="elora/mapping.png" alt="Mapping system: four questions about the relationship each drive one property of Numa: contour, number of points, palette and color division" loading="lazy"></div><figcaption>How questionnaire answers shape Numa.</figcaption></figure>
+  <div class="fs pair rv" style="margin-top:4vh">
+   <figure class="shot"><img src="elora/survey1.jpg" alt="Questionnaire screen: How did they feel in your arms? Sliders from soft to firm, short to long, plump to bony" loading="lazy"></figure>
+   <figure class="shot"><img src="elora/survey2.jpg" alt="Questionnaire screen: What did being together feel like? A constellation of color moods" loading="lazy"></figure>
+  </div>
+  <p class="fs rv" style="font-size:13px;color:var(--soft);text-align:center;margin-top:12px">Questionnaire screens.</p>
+ </section>
+</div>
+
+<div class="wrap">
+ <section class="blk">
+  <div class="col rv">
+   <h3>The Awakening Ritual</h3>
+   <p>The owner places a small tuft of their pet’s fur inside Numa and holds it in their hands. The fur carries a physical trace of the pet, and holding Numa recalls a familiar gesture of affection.</p>
+   <p>As the owner’s hand warms the sensor, Numa gradually glows and its digital counterpart awakens on screen.</p>
+  </div>
+ </section>
+</div>
+<div class="wide mt rv"><div class="fm flex">
+ <figure style="--r:.6667"><img src="elora/awakening1.jpg" alt="Placing a lock of the pet's fur into Numa" loading="lazy"><figcaption>Placing the fur inside Numa.</figcaption></figure>
+ <figure style="--r:1.5"><img src="elora/awakening2.jpg" alt="Holding Numa as it glows, while its digital counterpart awakens on the laptop" loading="lazy"><figcaption>Holding Numa as it lights up.</figcaption></figure>
+</div></div>
+<div class="wrap">
+ <section class="blk">
+  <div class="split">
+   <div class="rv">
+    <h3>Anatomy of Numa</h3>
+    <p>Inspired by the curling arms of a starfish, Numa has inward-curving points and a hollow center. It fits in the palm and is cast in soft, two-tone silicone that slowly regains its shape after being squeezed.</p>
+    <p>Inside, a temperature sensor, an ESP32, and a slim battery power and control the LED ring beneath the fur compartment.</p>
+   </div>
+   <figure class="rv"><div class="wcard"><img src="elora/physical.png" alt="3D modeling of shape and mold, and the assembly: temperature sensor, ESP32 board, battery and LED light inside the silicone Numa" loading="lazy"></div></figure>
+  </div>
+ </section>
+</div>
+<figure class="wide mt rv"><div class="fk"><img src="elora/kit.jpg" alt="The Elora kit: a silicone Numa, a folded ritual guide and a personalized card" style="width:100%;border-radius:6px" loading="lazy"></div><figcaption>The Elora kit: a Numa, a folded ritual guide, and a physical Numa card.</figcaption></figure>
+
+<div class="wrap" style="margin-top:14vh"><div class="col rv"><h3>Every bond, a different Numa</h3></div></div>
+<figure class="wide mt rv"><div class="fk"><img src="elora/other.jpg" alt="Three Numa in a row, the middle one glowing" style="width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px" loading="lazy"></div></figure>
+<div class="wide rv" style="margin-top:4vh"><div class="fk tri">
+ <figure><img src="elora/other1.jpg" alt="A turquoise three-pointed Numa" loading="lazy"></figure>
+ <figure><img src="elora/other2.jpg" alt="A blue and lilac five-pointed Numa, glowing" loading="lazy"></figure>
+ <figure><img src="elora/other3.jpg" alt="A mint and pink Numa, glowing" loading="lazy"></figure>
+</div></div>
+
+<div class="wrap">
+ <section class="blk">
+  <header class="part rv"><h2 class="pn">Part II<span>Space</span></h2><p>After the ritual, Numa enters Elora Space, an app where remembrance can evolve rather than stay fixed in the past.</p></header>
+  <div class="ui rv">
+   <figure><div class="wcard"><img class="app" src="elora/app1.png" alt="Elora Space: login with the Elora code, Klein's Numa surrounded by a Memory Belt, and the diary entry screen" loading="lazy"></div><figcaption>Login page, home page and diary page</figcaption></figure>
+   <div><div class="k">Numa &amp; Memory Belt</div><h3>Where remembrance accumulates</h3><p>The code from the ritual card opens a private space. Numa stays at its center, surrounded by an evolving Memory Belt. Moods chosen for each diary entry become colored traces, so feelings gather around the bond over time.</p></div>
+  </div>
+  <div class="ui rv">
+   <figure><div class="wcard"><img class="app tall" src="elora/app2.png" alt="Relationship profile: paired portraits joined by an infinity loop, notes on Klein and important moments between us" loading="lazy"></div><figcaption>Profile page</figcaption></figure>
+   <div><div class="k">Relationship profile</div><h3>The bond as the identity</h3><p>The profile page features paired portraits joined by an infinity loop, a handwritten notes section that keeps the small, unique details of a pet, and a chapters section carried over from the original questionnaire, returning as a timeline of important moments.</p></div>
+  </div>
+  <div class="ui rv">
+   <figure><div class="wcard"><img class="app" src="elora/app3.png" alt="Shared space with drifting Numa, and a recommendation card: also 12 years together, also born in January" loading="lazy"></div><figcaption>Shared space page</figcaption></figure>
+   <div><div class="k">Shared space</div><h3>Finding others, gently</h3><p>Users can explore other Numa through a shared space. Recommendations are based on what people chose to make public.</p></div>
+  </div>
+  <div class="ui rv">
+   <figure><div class="wcard"><img class="app" src="elora/app4.png" alt="Hold interaction: hands cradle another person's Numa, with Hold and Leave a Message buttons, beside a shared diary entry" loading="lazy"></div><figcaption>Visitor page and shared diary page</figcaption></figure>
+   <div><div class="k">Hold</div><h3>Acknowledgement without words</h3><p>Feeling connected to a Numa, a visitor can mark their recognition by holding it for a while. The owner sees this as a brief meteor on their next visit, fading without leaving a trace. Those who want to say more can leave a message.</p></div>
+  </div>
+ </section>
+
+</div>
+
+<section class="next" id="next">
+ <div class="stick"><a href="passage.html"><small>Next project · 02</small><h2>Passage</h2></a></div>
+</section>
+</main>
+
+<script src="player.js"></script>
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- silhouettes (drawn small, so upscaling blurs them) ---------- */
+const MS=512;
+function shape(draw,fin){
+ const a=document.createElement('canvas');a.width=a.height=MS;const c=a.getContext('2d');
+ c.fillStyle='#000';c.fillRect(0,0,MS,MS);c.fillStyle='#fff';c.strokeStyle='#fff';c.lineCap=c.lineJoin='round';draw(c);
+ let src=a;for(const s of [160,72,34,fin||34].slice(0,fin?4:3)){const b=document.createElement('canvas');b.width=b.height=s;const bc=b.getContext('2d');bc.imageSmoothingQuality='high';bc.drawImage(src,0,0,s,s);src=b}
+ return src;
+}
+const cut=(c,f)=>{c.globalCompositeOperation='destination-out';f();c.fill();c.globalCompositeOperation='source-over'};
+const DR=[
+ c=>{},
+ (c=>{ // Numa: soft five-point star
+  c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?95:185;c.lineTo(256+r*Math.cos(a),262+r*Math.sin(a))}c.closePath();c.lineWidth=70;c.stroke();c.fill();
+  cut(c,()=>{c.beginPath();c.arc(256,262,34,0,7)});
+ }),
+ (c=>{ // Passage: seated figure and a curl of light on the floor
+  c.beginPath();c.arc(250,150,38,0,7);c.fill();
+  c.beginPath();c.ellipse(250,265,62,88,0,0,7);c.fill();
+  c.beginPath();c.ellipse(275,340,95,40,0,0,7);c.fill();
+  c.lineWidth=26;c.beginPath();c.moveTo(150,420);c.bezierCurveTo(60,380,90,300,150,330);c.bezierCurveTo(210,360,120,470,260,460);c.bezierCurveTo(400,450,330,380,420,400);c.stroke();
+ }),
+ (c=>{ // Eye: a mask-like form whose opening is both eye and mouth
+  c.beginPath();c.moveTo(250,60);c.bezierCurveTo(400,70,450,230,400,330);c.bezierCurveTo(360,420,300,470,230,450);c.bezierCurveTo(130,420,90,300,110,200);c.bezierCurveTo(125,110,180,58,250,60);c.fill();
+  cut(c,()=>{c.beginPath();c.ellipse(255,250,96,34,-.12,0,7)});
+  c.beginPath();c.ellipse(300,480,10,14,0,0,7);c.fill();
+ }),
+ (c=>{ // Still Warm: a standing figure reaching out
+  c.beginPath();c.arc(290,120,40,0,7);c.fill();
+  c.beginPath();c.ellipse(292,270,70,120,.05,0,7);c.fill();
+  c.lineWidth=36;c.beginPath();c.moveTo(250,220);c.quadraticCurveTo(180,230,110,180);c.stroke();
+  c.beginPath();c.moveTo(270,380);c.lineTo(255,490);c.moveTo(318,380);c.lineTo(330,490);c.stroke();
+ }),
+ (c=>{ // cat
+  c.beginPath();c.moveTo(110,470);c.bezierCurveTo(90,330,100,240,120,150);c.lineTo(185,215);c.bezierCurveTo(235,200,290,200,335,212);c.lineTo(405,140);c.bezierCurveTo(430,240,430,340,410,470);c.closePath();c.fill();
+  cut(c,()=>{c.beginPath();c.ellipse(195,300,42,28,0,0,7);c.moveTo(367,300);c.ellipse(325,300,42,28,0,0,7)});
+  c.globalCompositeOperation='destination-out';const g=c.createLinearGradient(0,360,0,480);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,360,MS,152);c.globalCompositeOperation='source-over';
+ })
+];
+const masks=DR.map(d=>shape(d)),blurs=DR.map(d=>shape(d,12));
+// palettes: [halo, core]
+const PAL=[[[.80,.66,.55],[.10,.10,.11]],[[.70,.87,.90],[.25,.32,.62]],[[.93,.56,.25],[.25,.10,.04]],[[.82,.79,.74],[.20,.20,.21]],[[.96,.95,.97],[.86,.24,.12]],[[.95,.89,.80],[.12,.25,.50]]];
+
+/* ---------- WebGL ---------- */
+const cv=document.getElementById('fx');const gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:true,alpha:true});
+const vs=`attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
+const fs=`precision highp float;
+uniform vec2 R,M,C;uniform float T,K,S,W,PU,AL;uniform sampler2D tx,tb;uniform vec3 h0,c0;
+float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+1.),f.x),f.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*ns(p);p=p*2.03+7.1;a*=.5;}return v;}
+void main(){
+ vec2 px=gl_FragCoord.xy;px.y=R.y-px.y;
+ float u=min(R.x,R.y);vec2 uv=px/u;vec2 m=M/u;
+ vec2 dm=uv-m;float md=length(dm);
+ uv+=dm/(md+1e-3)*.085*exp(-md*md*28.)*PU;
+ float t=T*.06;
+ vec2 q=uv+.22*vec2(fb(uv*1.6+t),fb(uv*1.6-t+5.2))-.11;
+ vec2 c=C/u;float d=0.;
+ for(int i=0;i<5;i++){float fi=float(i);
+  vec2 o=c+vec2(.24*sin(t*1.7+fi*2.3),.2*cos(t*1.3+fi*1.9))*(1.+.3*sin(t+fi));
+  float r=.05+.035*sin(t*2.+fi*3.);d+=(.55+.25*sin(fi))*exp(-dot(q-o,q-o)/r);}
+ d=d*.9;
+ vec2 mp=(px-C)/S+.5;
+ mp+=(1.-K)*.28*vec2(fb(mp*3.+t*3.),fb(mp*3.-t*3.+9.))+.06*vec2(fb(mp*4.+t*5.),fb(mp*4.+3.-t*5.))-.03;
+ vec2 e2=smoothstep(0.,.1,mp)*smoothstep(1.,.9,mp);float inb=e2.x*e2.y;
+ float dk=(texture2D(tx,mp).r*.38+texture2D(tb,mp).r*.62)*inb*(.78+.4*(1.-length(mp-.5)*1.5));
+ d=mix(d,dk,K);
+ float g=hs(px*.73);
+ float dd=clamp(d+(g-.5)*.14*smoothstep(.0,.6,d)*(1.-smoothstep(.7,1.,d))*1.6,0.,1.);
+ float al=smoothstep(.04,.5,dd)*AL;
+ vec3 col=mix(h0,c0,smoothstep(.4,1.,dd));
+ float wa=W*exp(-md*md*22.)*.45*(1.-AL*.4);
+ col=mix(col,vec3(.98,.72,.55),wa/(al+wa+1e-4));al=max(al,wa);
+ float gn=hs(px*1.31+7.);
+ vec3 gc=vec3(step(.5,gn));float ga=abs(gn-.5)*.05;
+ col=mix(gc,col,al/(al+ga+1e-4));al=al+ga*(1.-al);
+ gl_FragColor=vec4(col*al,al);
+}`;
+let ok=!!gl,U={},texs=[],tbl=[];
+if(ok){
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.log(gl.getShaderInfoLog(o));return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+ for(const n of['R','M','C','T','K','S','W','PU','AL','tx','tb','h0','c0'])U[n]=gl.getUniformLocation(pr,n);
+ const mk=cn=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cn);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t};
+ texs=masks.map(mk);tbl=blurs.map(mk);gl.uniform1i(U.tx,0);gl.uniform1i(U.tb,1);
+}
+
+const DPR=Math.min(devicePixelRatio||1,1.5);
+function size(){cv.width=innerWidth*DPR*.75|0;cv.height=innerHeight*DPR*.75|0;if(ok)gl.viewport(0,0,cv.width,cv.height)}
+addEventListener('resize',size);size();
+
+let mx=-9999,my=-9999,sx=-9999,sy=-9999,lastMove=0,push=0;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;lastMove=performance.now()});
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+
+const hero=document.querySelector('.hero'),vid=hero.querySelector('video');
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const nextS=document.getElementById('next');
+let st={k:0,sz:2.2,cx:.5,cy:.5,al:.97,ms:1,h:PAL[1][0],c:PAL[1][1]};
+function scroll(){
+ const y=scrollY,vh=innerHeight,H=document.documentElement.scrollHeight;
+ const fh=Math.min(1,y/vh); // leaving the hero
+ const fn=Math.min(1,Math.max(0,(y-nextS.offsetTop+vh*.2)/(nextS.offsetHeight-vh*.8)));
+ if(fn>0){ // the next project's silhouette gathers
+  st.ms=2;st.k=.9*ss(.25,.85,fn);st.sz=1;st.cx=.5;st.cy=.42;st.al=.97;
+  const t=ss(.1,.6,fn);st.h=lerp(PAL[1][0],PAL[2][0],t);st.c=lerp(PAL[1][1],PAL[2][1],t);
+ }else{
+  st.ms=1;st.h=PAL[1][0];st.c=PAL[1][1];
+  st.k=0;st.sz=1+1.2*(1-fh);
+  // through the content the aura drifts along the page edges, swapping sides slowly
+  const side=Math.sin(y/vh*.55);
+  st.cx=fh<1?.5+(side>0?.55:-.55)*ss(.3,1,fh):.5+(side>0?.55:-.55);
+  st.cy=.5+.12*Math.cos(y/vh*.4);
+  st.al=1-.55*ss(.4,1,fh);
+ }
+ if(vid){if(fh<.95){if(vid.paused&&!vid.held)vid.play().catch(()=>{})}else if(!vid.paused)vid.pause()}
+}
+addEventListener('scroll',scroll,{passive:true});scroll();
+
+let K=0,SZ=2.2,CX=.5,CY=.5,ALv=.97,t0=performance.now(),hc=[...PAL[1][0]],cc=[...PAL[1][1]];
+function frame(now){
+ scroll();
+ const T=reduce?20:(now-t0)/1000;
+ K+=(st.k-K)*.05;SZ+=(st.sz-SZ)*.05;CX+=(st.cx-CX)*.03;CY+=(st.cy-CY)*.03;ALv+=(st.al-ALv)*.05;
+ hc=lerp(hc,st.h,.06);cc=lerp(cc,st.c,.06);
+ sx+=(mx-sx)*.12;sy+=(my-sy)*.12;
+ push+=(((now-lastMove<600)?1:0)-push)*.05;
+ if(ok){
+  const w=cv.width,h=cv.height,sc=w/innerWidth,mob=innerWidth<720;
+  const S=Math.min(w,h)*(mob?.78:.86)*SZ;
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform1f(U.AL,ALv);gl.uniform2f(U.R,w,h);gl.uniform2f(U.M,sx*sc,sy*sc);gl.uniform2f(U.C,CX*w,CY*h);
+  gl.uniform1f(U.T,T);gl.uniform1f(U.K,K);gl.uniform1f(U.S,S);gl.uniform1f(U.W,0);gl.uniform1f(U.PU,push);
+  gl.uniform3fv(U.h0,hc);gl.uniform3fv(U.c0,cc);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tbl[st.ms]);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texs[st.ms]);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

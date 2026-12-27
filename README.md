@@ -1,1 +1,13 @@
 # Portfolio
+
+Website of Yiyun Hu, interdisciplinary artist and creative technologist.
+
+It is a static site with no build step, published with GitHub Pages from the `main` branch.
+
+- `index.html`: homepage. `gallery.js` holds the illustration, comics, sculpture and photography galleries; its opening comment explains how to add a picture.
+- `elora.html`, `passage.html`, `eye.html`, `stillwarm.html`: project pages. `player.js` and `film.css` are the video player they share.
+- `about.html`: about page.
+
+Keep links relative (`video/eye.mp4`, not `/video/eye.mp4`), because the site is served from a subpath.
+
+© Yiyun Hu. All rights reserved.
