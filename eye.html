@@ -51,7 +51,6 @@ figcaption{text-align:center}
 .part p{max-width:520px;margin:0 auto;font-size:17px;color:var(--soft)}
 .sec{margin-top:10vh}
 .ui .app{display:block;margin:0 auto}
-.sub{font:300 clamp(15px,1.25vw,18px)/1.2 "Cormorant Garamond",serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);text-align:center;margin:0 0 3vh}
 .duo{display:flex;justify-content:center;align-items:center;gap:clamp(16px,2vw,32px)}
 .duo figure{margin:0}
 img.r6{width:100%;border-radius:6px}
@@ -72,7 +71,7 @@ section.blk{padding:13vh 0 0}
 .lbl::before{content:"";width:34px;height:12px;border:1px solid currentColor;border-radius:50%}
 h2{font-size:clamp(40px,5vw,72px);margin-bottom:.3em}
 h3{font-size:clamp(28px,2.8vw,40px);margin:0 0 .45em}
-p{margin:0 0 1em}
+p{margin:0 0 1em;text-wrap:pretty}
 .lead{font-size:clamp(18px,1.5vw,21px);line-height:1.6}
 .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:26px 0;border-top:1px solid rgba(43,42,40,.18);border-bottom:1px solid rgba(43,42,40,.18);margin:0;font-size:14px}
 .meta b{display:block;font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
@@ -141,30 +140,30 @@ ol.steps li::before{content:"0" counter(s);display:block;font:300 26px/1 "Cormor
  <section class="blk">
   <div class="intro rv"><h1>Eye (唉)</h1><p>An interactive sculpture that explores bodily ambiguity by shifting the relationship between form and function.</p></div>
 
-  <div class="col rv sec" style="margin-top:14vh"><div class="sub">The Form</div><p>An eye, a mouth, and an ear share a single sculptural form.</p></div>
+  <header class="part rv"><h2 class="pn"><span style="margin-left:0">The Interaction</span></h2></header>
   <figure class="fs rv mt" style="max-width:600px"><img class="r6" src="eye/e1.jpg" alt="The white sculpture held up in front of a face: a single opening reads as both an eye and a mouth" loading="lazy"><figcaption>The sculpture.</figcaption></figure>
   <figure class="fs rv mt" style="max-width:600px"><div class="wcard"><img src="eye/e2.jpg" alt="3D model from the front, side and back, with a close-up of the ear" loading="lazy"></div><figcaption>Front, side and back of the 3D model.</figcaption></figure>
+  <div class="col rv mt"><p>An eye, a mouth, and an ear share a single sculptural form.</p></div>
 
-  <div class="col rv" style="margin-top:12vh"><div class="sub">The Interaction</div><p>When the viewer breathes into the ear, a puff of mist emerges like a sigh, followed by a drop of water that falls like a tear. The viewer sees both gestures reflected in the mirror in front of the sculpture.</p></div>
-  <div class="flex rv mt">
+  <div class="flex rv" style="margin-top:12vh">
    <figure style="--r:1.057"><img src="eye/e3.jpg" alt="Close-up of the ear on the back of the sculpture" loading="lazy"></figure>
    <figure style="--r:1.215"><img src="eye/e4.jpg" alt="A viewer holds the sculpture and faces a round mirror" loading="lazy"></figure>
    <figure style="--r:.992"><img src="eye/e5.jpg" alt="Mist drifts out and a blue drop runs down beneath the opening" loading="lazy"></figure>
   </div>
+  <div class="col rv mt"><p>When the viewer breathes into the ear, a puff of mist emerges like a sigh, followed by a drop of water that falls like a tear. The viewer sees both gestures reflected in the mirror in front of the sculpture.</p></div>
  </section>
 
  <section class="blk">
   <header class="part rv"><h2 class="pn"><span style="margin-left:0">From Sound to Body</span></h2></header>
-
-  <div class="col rv sec"><p>The English word <i>eye</i> sounds like <i>唉</i>, a Chinese interjection often voiced as a sigh. The resemblance connects an eye to a sound made by the mouth. The sculpture carries that ambiguity from language into the body by giving the two organs an indistinguishable form.</p></div>
   <div class="duo rv mt">
    <figure style="width:min(340px,40%)"><img class="r6" src="eye/e6.jpg" alt="/aɪ/ branches into 唉, a Chinese sigh, and EYE, the organ of sight" loading="lazy"></figure>
    <figure style="width:min(400px,46%)"><img class="r6" src="eye/e7.jpg" alt="Collage: mist from a mouth and a tear from an eye, both linked to water" loading="lazy"></figure>
   </div>
+  <div class="col rv mt"><p>The English word <i>eye</i> sounds like <i>唉</i>, a Chinese interjection often voiced as a sigh. The resemblance connects an eye to a sound made by the mouth. The sculpture carries that ambiguity from language into the body by giving the two organs an indistinguishable form.</p></div>
 
   <header class="part rv"><h2 class="pn"><span style="margin-left:0">A Form That Sighs and Cries</span></h2></header>
-  <div class="col rv sec"><p>To create this interaction, the sculpture uses a BMP280 pressure sensor behind the ear-shaped opening to detect the viewer’s breath. An ESP32 activates an ultrasonic mist maker to produce a visible sigh, then triggers a peristaltic pump to deliver a drop of water to the corner of the eye. A single breath enters through the ear and makes the same form appear to sigh like a mouth and cry like an eye.</p></div>
   <figure class="fs rv mt" style="max-width:520px"><div class="wcard"><img src="eye/e8.jpg" alt="Electronics: BMP280 breath sensor, mist maker, peristaltic pump and ESP32" loading="lazy"></div><figcaption>Electronics assembly</figcaption></figure>
+  <div class="col rv mt"><p>A BMP280 pressure sensor detects the viewer’s breath. An ESP32 activates an ultrasonic mist maker, then triggers a peristaltic pump to deliver a drop of water to the corner of the eye.</p></div>
  </section>
 </div>
 
