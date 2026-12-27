@@ -94,6 +94,15 @@ nav a:hover{opacity:1}
  .hero-txt{bottom:16vh;right:6vw}
  #outro .stick{align-items:flex-end}
 }
+/* phones held upright: the film stays clear and its text stands underneath */
+@media(max-width:720px) and (orientation:portrait){
+ .card{height:auto;overflow:visible;background:none}
+ .card::before{bottom:auto;height:calc(56.25vw + 2px)}
+ .ph{position:relative;inset:auto;height:56.25vw;overflow:hidden;background:#ddd}.ph::after{display:none}
+ .info,.info.lt{position:relative;left:auto;bottom:auto;width:auto;padding:18px 5vw 0;color:var(--ink);text-shadow:none}
+ .info p,.info .num{color:var(--ink)}.info ellipse{stroke:var(--ink)}
+ .more{color:var(--ink);border-color:rgba(43,42,40,.45);padding:10px 18px}
+}
 @media(max-width:720px) and (max-height:700px){.hero-txt p.st{font-size:13px;line-height:1.5}}
 @media (prefers-reduced-motion:reduce){.ring-text svg,.hint i{animation:none}html{scroll-behavior:auto}}
 </style>
@@ -255,7 +264,9 @@ const cards=secs.map(s=>s.querySelector('.card'));
 const rings=[...document.querySelectorAll('.rings ellipse')];
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
-let st={ms:0,sz:1,k:0,scene:0,h:PAL[0][0],c:PAL[0][1]};
+// on upright phones the cover text stands below the film, so the cloud rises behind the film while a cover shows
+const upright=matchMedia('(max-width:720px) and (orientation:portrait)');
+let st={up:0,ms:0,sz:1,k:0,scene:0,h:PAL[0][0],c:PAL[0][1]};
 const heroT=document.querySelector('#hero .stick'),kwEl=document.getElementById('kw');let kwL=[],kwO=0;
 /* ---------- floating words around the chaos ---------- */
 const WORDS=["Joy", "Grief", "Longing", "Tenderness", "Fear", "Hope", "Love", "Loneliness", "Wonder", "Anxiety", "Relief", "Regret", "Desire", "Nostalgia", "Affection", "Melancholy", "Awe", "Delight", "Comfort", "Envy", "Shame", "Gratitude", "Curiosity", "Excitement", "Serenity", "Frustration", "Belonging", "Disappointment", "Uncertainty", "Vulnerability", "Ambiguity", "Absence", "Presence", "Hesitation", "Attachment", "Disconnection", "Intimacy", "Impermanence", "Familiarity", "Estrangement", "Anticipation", "Insecurity", "Restlessness", "Emptiness", "Acceptance", "Disorientation", "Awareness", "Suspension", "Fragility", "Incompleteness", "Stillness", "Weightlessness", "Contradiction", "Yearning"];
@@ -331,10 +342,10 @@ function scroll(){
  if(kn>=0&&kwEl.dataset.w!==KW[kn]){kwEl.dataset.w=KW[kn];kwEl.innerHTML=[...KW[kn]].map(c=>`<span>${c}</span>`).join('');kwL=[...kwEl.children].map(()=>({dx:(Math.random()-.5)*260,dy:(Math.random()-.5)*160,ph:Math.random()*6.283,sp:.6+Math.random()*.8}))}
  kwO=ko;kwEl.style.opacity=Math.min(1,ko*1.4).toFixed(3);
  st.ms=ms;st.k=k;st.sz=sz;st.h=pal[0];st.c=pal[1];
- const card=cards[idx];
+ const card=cards[idx];st.up=0;
  if(card){
   const a=ss(.12,.26,f),o=ss(.66,.76,f);
-  card.style.opacity=(a*(1-o)).toFixed(3);
+  st.up=a*(1-o);card.style.opacity=st.up.toFixed(3);
   card.style.transform=`scale(${.92+.08*a-o*.05})`;
   const v=card.querySelector('video');if(v){if(a*(1-o)>.01)v.play().catch(()=>{});else v.pause()}
  }
@@ -346,7 +357,7 @@ addEventListener('scroll',scroll,{passive:true});scroll();
 
 /* ---------- render ---------- */
 const lerp1=(a,b,t)=>a+(b-a)*t;
-let HM=1,SZ=1,AL=.97,GW=0,K=0,t0=performance.now(),hc=[...PAL[0][0]],cc=[...PAL[0][1]];
+let UP=0,HM=1,SZ=1,AL=.97,GW=0,K=0,t0=performance.now(),hc=[...PAL[0][0]],cc=[...PAL[0][1]];
 function frame(now){
  const T=reduce?20:(now-t0)/1000;
  K+=(st.k-K)*.06;
@@ -356,7 +367,7 @@ function frame(now){
  const idle=now-lastMove;push+=(((idle<600)?1:0)-push)*.05;warm+=(((idle>700&&idle<20000&&mx>0)?1:0)-warm)*.012;
  if(ok){
   const w=cv.width,h=cv.height,sc=cv.width/innerWidth,mob=innerWidth<720;
-  const pj=st.scene>=1&&st.scene<=4;SZ+=(st.sz-SZ)*.06;const cxp=(mob?.5:(st.ms===0?.62:st.ms===5?.68-.18*GW:.5))*w,hero=heroTop&&st.ms===0?1:0;HM+=(hero-HM)*.06;const cyp=lerp1(.5*h,heroTop*.56*sc,mob?HM:0),S=lerp1(Math.min(w,h)*(mob?.78:.86),Math.min(w*.78,heroTop*.86*sc),mob?HM:0)*SZ;
+  const pj=st.scene>=1&&st.scene<=4;SZ+=(st.sz-SZ)*.06;const cxp=(mob?.5:(st.ms===0?.62:st.ms===5?.68-.18*GW:.5))*w,hero=heroTop&&st.ms===0?1:0;HM+=(hero-HM)*.06;UP+=((upright.matches?st.up:0)-UP)*.08;const cyp=lerp1(lerp1(.5*h,heroTop*.56*sc,mob?HM:0),.3*h,UP),S=lerp1(Math.min(w,h)*(mob?.78:.86),Math.min(w*.78,heroTop*.86*sc),mob?HM:0)*SZ;
   AL=.97-.17*GW;gl.uniform1f(U.AL,AL);gl.uniform1f(U.G,GW);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform2f(U.R,w,h);gl.uniform2f(U.M,sx*sc,sy*sc);gl.uniform2f(U.C,cxp,cyp);
   gl.uniform1f(U.T,T);gl.uniform1f(U.K,K);gl.uniform1f(U.S,S);gl.uniform1f(U.W,warm);gl.uniform1f(U.PU,push);
