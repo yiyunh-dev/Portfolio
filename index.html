@@ -47,8 +47,8 @@ nav a:hover{opacity:1}
 .card{position:absolute;left:0;right:0;top:50%;translate:0 -50%;height:min(82vh,56.25vw);border-radius:0;overflow:hidden;background:#ddd;will-change:transform,opacity;opacity:0}
 .info{position:absolute;left:clamp(16px,3vw,44px);bottom:clamp(16px,4vh,44px);width:min(480px,calc(100% - 32px));
  color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.28)}
-.info p,.info .meta,.info .num{color:#fff}.info ellipse{stroke:#fff}
-.info.lt,.info.lt p,.info.lt .meta,.info.lt .num{color:var(--ink);text-shadow:none}.info.lt ellipse{stroke:var(--ink)}
+.info p,.info .num{color:#fff}.info ellipse{stroke:#fff}
+.info.lt,.info.lt p,.info.lt .num{color:var(--ink);text-shadow:none}.info.lt ellipse{stroke:var(--ink)}
 .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
  background:conic-gradient(from var(--a,0deg),#ffd6f2,#c9f2ff,#e6ffd8,#fff1c9,#ffd6f2);opacity:.75;
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
@@ -57,7 +57,6 @@ nav a:hover{opacity:1}
 .num ellipse{fill:none;stroke:var(--ink);stroke-width:.7}
 .card h2{font-size:clamp(36px,4.2vw,58px);margin:6px 0 4px}
 .card p{margin:0;font-size:15px}
-.meta{font-size:12px;opacity:.8;margin-top:10px}
 .more{display:inline-flex;gap:10px;align-items:center;margin-top:16px;font-size:13px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:7px 16px;position:relative;z-index:2}.more:hover{background:rgba(255,255,255,.15)}
 .hit{position:absolute;inset:0;z-index:1}.info{z-index:2}
 .ph{position:absolute;inset:0}.ph::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.32));pointer-events:none}
@@ -127,10 +126,10 @@ nav a:hover{opacity:1}
 <script>
 {
 const P=[
- {href:'elora.html',dark:1,video:'video/elora.mp4',id:'p1',n:'01',t:'Elora',d:'A tangible ritual and a digital space for continuing the bond with a lost pet.',m:'Tangible Interaction | Computational Mapping | Service Design',img:'video/elora.jpg'},
- {href:'passage.html',dark:1,video:'video/passage.mp4',id:'p2',n:'02',t:'Passage',d:'An interactive experience of moving through unresolved thoughts.',m:'Emotion Externalization | Embodied Interaction | Data Mapping',img:'video/passage.jpg'},
- {href:'eye.html',dark:1,video:'video/eye.mp4',id:'p3',n:'03',t:'Eye, 唉',d:'An interactive sculpture on bodily ambiguity.',m:'Physical Computing | Material Expressivity | Embodied Interaction',img:'video/eye.jpg'},
- {href:'stillwarm.html',dark:1,video:'video/stillwarm.mp4',id:'p4',n:'04',t:'Still Warm',d:'What remains when we try to hold on to someone who exists in memory?',m:'TouchDesigner | Particle System | Gesture-Based Interaction',img:'video/stillwarm.jpg'}
+ {href:'elora.html',dark:1,video:'video/elora.mp4',id:'p1',n:'01',t:'Elora',d:'A tangible ritual and a digital space for continuing the bond with a lost pet.',img:'video/elora.jpg'},
+ {href:'passage.html',dark:1,video:'video/passage.mp4',id:'p2',n:'02',t:'Passage',d:'An interactive experience of moving through unresolved thoughts.',img:'video/passage.jpg'},
+ {href:'eye.html',dark:1,video:'video/eye.mp4',id:'p3',n:'03',t:'Eye, 唉',d:'An interactive sculpture on bodily ambiguity.',img:'video/eye.jpg'},
+ {href:'stillwarm.html',dark:1,video:'video/stillwarm.mp4',id:'p4',n:'04',t:'Still Warm',d:'What remains when we try to hold on to someone who exists in memory?',img:'video/stillwarm.jpg'}
 ];
 const ring=i=>`<svg viewBox="0 0 46 26">${[0,1,2,3].map(k=>`<ellipse cx="23" cy="${6+k*4.6}" rx="20" ry="5" style="opacity:${k<=i?.9:.18}"/>`).join('')}</svg>`;
 const main=document.querySelector('main');
@@ -139,7 +138,7 @@ main.insertAdjacentHTML('beforeend',P.map((p,i)=>`
  <div class="stick"><article class="card">
   <div class="ph">${p.video?`<video src="${p.video}" poster="${p.img}" autoplay muted loop playsinline preload="auto"></video>`:`<img src="${p.img}" alt="${p.t}">`}</div>
   <div class="info${p.dark?'':' lt'}"><div class="num">${ring(i)}<span>${p.n} / 04</span></div>
-  <h2>${p.t}</h2><p>${p.d}</p><div class="meta">${p.m}</div>${p.href?`<a class="more" href="${p.href}">View project<span>→</span></a>`:''}</div>${p.href?`<a class="hit" href="${p.href}" aria-label="Open ${p.t}"></a>`:''}
+  <h2>${p.t}</h2><p>${p.d}</p>${p.href?`<a class="more" href="${p.href}">View project<span>→</span></a>`:''}</div>${p.href?`<a class="hit" href="${p.href}" aria-label="Open ${p.t}"></a>`:''}
  </article></div>
 </section>`).join('')+`
 <section id="outro" data-scene="5">
