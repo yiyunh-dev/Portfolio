@@ -1,6 +1,8 @@
 /* The film at the top of a project page: the whole frame, with its controls on a line underneath,
    so they never cover the picture or its subtitles (styles in film.css). Starts muted; the page pauses it when scrolled away
    (see `held` in the page's scroll()). */
+// opened from the Projects page, Back returns there instead of the homepage
+if(/\/projects(\.html)?$/.test(document.referrer.split(/[?#]/)[0]))document.querySelector('.tag a').href='projects.html';
 (()=>{
 const v=document.querySelector('.hero video'),hero=v.closest('.hero'),media=v.closest('.media');
 media.insertAdjacentHTML('afterend',`<div class="pc" role="group" aria-label="Video controls"><button class="pp">Pause</button><input type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the video"><span class="tm"></span><button class="so">Sound on</button><button class="fu">Full screen</button></div>`);
