@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Yiyun Hu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#efece6;--ink:#2b2a28;--soft:#6d6a64}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+canvas#fx{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none}
+a{color:inherit}
+/* the menu scrolls away with the page, so it never lies over a dark film */
+.tag{position:absolute;top:18px;left:22px;z-index:5;font-size:12px;color:var(--soft)}
+.tag a{text-decoration:none}
+nav{position:absolute;top:14px;right:22px;z-index:5;display:flex;gap:22px;font-size:13px}
+nav a{text-decoration:none;opacity:.75}nav a:hover,nav a[aria-current]{opacity:1}
+a:focus-visible{outline:1px solid var(--ink);outline-offset:5px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+
+/* two by two, sized so that all four films fit in one screen, uncropped */
+main{--gap:clamp(10px,1.2vw,18px);position:relative;z-index:1;min-height:100vh;display:grid;align-content:center;justify-content:center;
+ gap:var(--gap);padding:56px 0 28px;
+ grid-template-columns:repeat(2,min(calc((100vw - 44px - var(--gap))/2),max(300px,calc((100vh - 84px - var(--gap))/2*16/9))))}
+.tile{position:relative;display:block;text-decoration:none}
+.ph{position:relative;aspect-ratio:16/9;overflow:hidden;background:#1b1a19}
+.ph::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.info{position:absolute;left:clamp(14px,1.7vw,26px);right:clamp(14px,1.7vw,26px);bottom:clamp(12px,1.5vw,22px);color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+h2{font:300 clamp(26px,2.6vw,40px)/1.05 "Cormorant Garamond",serif;margin:0 0 4px}
+.info p{margin:0;font-size:13.5px;line-height:1.45;text-wrap:pretty}
+@media(hover:hover){.tile:hover video{transform:scale(1.025)}}
+
+/* phones held upright: one column, the text under each film as on the homepage */
+@media(max-width:720px) and (orientation:portrait){
+ main{grid-template-columns:minmax(0,1fr);gap:34px;padding:64px 5vw 56px}
+ .ph::after{display:none}
+ .info{position:static;color:inherit;text-shadow:none;padding-top:12px}
+ h2{font-size:30px}.info p{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.ph video{transition:none}.tile:hover video{transform:none}}
+</style>
+</head>
+<body>
+<div class="tag"><a href="index.html">← Back</a></div>
+<nav><a href="projects.html" aria-current="page">Projects</a><a href="index.html#outro">Other work</a><a href="about.html">About</a></nav>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+ <h1>Projects</h1>
+ <a class="tile" href="elora.html">
+  <div class="ph"><video src="video/elora.mp4" poster="video/elora.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="info"><h2>Elora</h2><p>A tangible ritual and a digital space for continuing the bond with a lost pet.</p></div>
+ </a>
+ <a class="tile" href="passage.html">
+  <div class="ph"><video src="video/passage.mp4" poster="video/passage.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="info"><h2>Passage</h2><p>An interactive experience of moving through unresolved thoughts.</p></div>
+ </a>
+ <a class="tile" href="eye.html">
+  <div class="ph"><video src="video/eye.mp4" poster="video/eye.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="info"><h2>Eye, 唉</h2><p>An interactive sculpture on bodily ambiguity.</p></div>
+ </a>
+ <a class="tile" href="stillwarm.html">
+  <div class="ph"><video src="video/stillwarm.mp4" poster="video/stillwarm.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="info"><h2>Still Warm</h2><p>What remains when we try to hold on to someone who exists in memory?</p></div>
+ </a>
+</main>
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tiles=[...document.querySelectorAll('.tile')];
+
+/* films load and play only while they are on screen */
+if(!reduce){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.25});
+ tiles.forEach(t=>io.observe(t.querySelector('video')));
+}
+
+/* the cloud takes on the colours of the project being pointed at: [halo, core], as on the homepage */
+const REST=[[.80,.66,.55],[.10,.10,.11]];
+const PAL=[[[.70,.87,.90],[.25,.32,.62]],[[.93,.56,.25],[.25,.10,.04]],[[.82,.79,.74],[.20,.20,.21]],[[.96,.95,.97],[.86,.24,.12]]];
+let pal=REST;
+tiles.forEach((t,i)=>{
+ for(const e of['pointerenter','focus'])t.addEventListener(e,()=>pal=PAL[i]);
+ for(const e of['pointerleave','blur'])t.addEventListener(e,()=>pal=REST);
+});
+
+/* ---------- WebGL ---------- */
+const cv=document.getElementById('fx');const gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:true,alpha:true});
+if(!gl)return;
+const vs=`attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
+const fs=`precision highp float;
+uniform vec2 R,M,C;uniform float T,PU,AL;uniform vec3 h0,c0;
+float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+1.),f.x),f.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*ns(p);p=p*2.03+7.1;a*=.5;}return v;}
+void main(){
+ vec2 px=gl_FragCoord.xy;px.y=R.y-px.y;
+ float u=min(R.x,R.y);vec2 uv=px/u;vec2 m=M/u;
+ vec2 dm=uv-m;float md=length(dm);
+ uv+=dm/(md+1e-3)*.085*exp(-md*md*28.)*PU;
+ float t=T*.06;
+ vec2 q=uv+.22*vec2(fb(uv*1.6+t),fb(uv*1.6-t+5.2))-.11;
+ vec2 c=C/u;float d=0.,wx=.42*max(1.,R.x/R.y*.75);
+ for(int i=0;i<5;i++){float fi=float(i);
+  vec2 o=c+vec2(wx*sin(t*1.7+fi*2.3),.34*cos(t*1.3+fi*1.9))*(1.+.3*sin(t+fi));
+  float r=.09+.05*sin(t*2.+fi*3.);d+=(.55+.25*sin(fi))*exp(-dot(q-o,q-o)/r);}
+ d=d*.9;
+ float g=hs(px*.73);
+ float dd=clamp(d+(g-.5)*.14*smoothstep(.0,.6,d)*(1.-smoothstep(.7,1.,d))*1.6,0.,1.);
+ float al=smoothstep(.04,.5,dd)*AL;
+ vec3 col=mix(h0,c0,smoothstep(.4,1.,dd));
+ float gn=hs(px*1.31+7.);
+ vec3 gc=vec3(step(.5,gn));float ga=abs(gn-.5)*.05;
+ col=mix(gc,col,al/(al+ga+1e-4));al=al+ga*(1.-al);
+ gl_FragColor=vec4(col*al,al);
+}`;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.log(gl.getShaderInfoLog(o));return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const at=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
+const U={};for(const n of['R','M','C','T','PU','AL','h0','c0'])U[n]=gl.getUniformLocation(pr,n);
+
+const DPR=Math.min(devicePixelRatio||1,1.5);
+function size(){cv.width=innerWidth*DPR*.75|0;cv.height=innerHeight*DPR*.75|0;gl.viewport(0,0,cv.width,cv.height)}
+addEventListener('resize',size);size();
+
+let mx=-9999,my=-9999,sx=-9999,sy=-9999,lastMove=-9999,push=0;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;lastMove=performance.now()});
+const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+// fainter on upright phones, where the text stands on the cloud
+const upright=matchMedia('(max-width:720px) and (orientation:portrait)');
+let AL=0,hc=REST[0],cc=REST[1];const t0=performance.now();
+function frame(now){
+ const T=reduce?20:(now-t0)/1000,w=cv.width,h=cv.height,sc=w/innerWidth;
+ AL+=((upright.matches?.35:.8)-AL)*.05;hc=lerp(hc,pal[0],.05);cc=lerp(cc,pal[1],.05);
+ sx+=(mx-sx)*.12;sy+=(my-sy)*.12;push+=((now-lastMove<600?1:0)-push)*.05;
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.uniform2f(U.R,w,h);gl.uniform2f(U.M,sx*sc,sy*sc);gl.uniform2f(U.C,(.5+.12*Math.sin(T*.09))*w,(.5+.1*Math.cos(T*.07))*h);
+ gl.uniform1f(U.T,T);gl.uniform1f(U.PU,push);gl.uniform1f(U.AL,AL);gl.uniform3fv(U.h0,hc);gl.uniform3fv(U.c0,cc);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

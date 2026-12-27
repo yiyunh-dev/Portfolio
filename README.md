@@ -5,6 +5,7 @@ Website of Yiyun Hu, interdisciplinary artist and creative technologist.
 It is a static site with no build step, published with GitHub Pages from the `main` branch.
 
 - `index.html`: homepage. `gallery.js` holds the illustration, comics, sculpture and photography galleries; its opening comment explains how to add a picture.
+- `projects.html`: overview of the four projects, opened from Projects in the menu. Titles, sentences and films are the same as on the homepage; change both.
 - `elora.html`, `passage.html`, `eye.html`, `stillwarm.html`: project pages. `player.js` and `film.css` are the video player they share.
 - `about.html`: about page.
 
