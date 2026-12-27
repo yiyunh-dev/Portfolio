@@ -142,7 +142,7 @@ const main=document.querySelector('main');
 main.insertAdjacentHTML('beforeend',P.map((p,i)=>`
 <section class="proj" id="${p.id}" data-scene="${i+1}">
  <div class="stick"><article class="card">
-  <div class="ph">${p.video?`<video src="${p.video}" poster="${p.img}" autoplay muted loop playsinline preload="auto"></video>`:`<img src="${p.img}" alt="${p.t}">`}</div>
+  <div class="ph">${p.video?`<video poster="${p.img}" muted loop playsinline preload="none"><source src="${p.video.replace('video/','video/phone/')}" type="video/mp4" media="(max-width:720px),(max-height:500px)"><source src="${p.video}" type="video/mp4"></video>`:`<img src="${p.img}" alt="${p.t}">`}</div>
   <div class="info${p.dark?'':' lt'}"><div class="num">${ring(i)}<span>${p.n} / 04</span></div>
   <h2>${p.t}</h2><p>${p.d}</p>${p.href?`<a class="more" href="${p.href}">View project<span>→</span></a>`:''}</div>${p.href?`<a class="hit" href="${p.href}" aria-label="Open ${p.t}"></a>`:''}
  </article></div>
@@ -347,6 +347,8 @@ function scroll(){
   const v=card.querySelector('video');if(v){if(a*(1-o)>.01)v.play().catch(()=>{});else v.pause()}
  }
  cards.forEach((c,i)=>{if(c&&i!==idx)c.style.opacity=0});
+ // films load one ahead of the scroll, not all at once
+ const nv=cards[idx+1]&&cards[idx+1].querySelector('video');if(nv&&nv.preload!=='auto')nv.preload='auto';
  document.querySelector('.rings').style.opacity=sc>5?0:'';
  rings.forEach((r,i)=>r.classList.toggle('on',sc>=1&&sc<=4&&i<sc));
 }
